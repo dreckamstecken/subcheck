@@ -1,0 +1,72 @@
+package de.subcheck.data
+
+/** Wissensdatenbank: Substanzen. */
+object Substances {
+    val all: List<Substance> = listOf(
+        // Psychopharmaka
+        Substance("sertraline", "Sertralin", "Sertraline", Category.PSYCHOPHARMA, "🧠"),
+        Substance("escitalopram", "Escitalopram", "Escitalopram", Category.PSYCHOPHARMA, "🧠"),
+        Substance("fluoxetine", "Fluoxetin", "Fluoxetine", Category.PSYCHOPHARMA, "🧠"),
+        Substance("venlafaxine", "Venlafaxin", "Venlafaxine", Category.PSYCHOPHARMA, "🧠"),
+        Substance("mirtazapine", "Mirtazapin", "Mirtazapine", Category.PSYCHOPHARMA, "🧠"),
+        Substance("amitriptyline", "Amitriptylin", "Amitriptyline", Category.PSYCHOPHARMA, "🧠"),
+        Substance("moclobemide", "Moclobemid", "Moclobemide", Category.PSYCHOPHARMA, "🧠"),
+        Substance("lithium", "Lithium", "Lithium", Category.PSYCHOPHARMA, "🧠"),
+        Substance("quetiapine", "Quetiapin", "Quetiapine", Category.PSYCHOPHARMA, "🧠"),
+        Substance("olanzapine", "Olanzapin", "Olanzapine", Category.PSYCHOPHARMA, "🧠"),
+        Substance("aripiprazol", "Aripiprazol", "Aripiprazole", Category.PSYCHOPHARMA, "🧠"),
+        Substance("diazepam", "Diazepam", "Diazepam", Category.PSYCHOPHARMA, "🧠"),
+        Substance("lorazepam", "Lorazepam", "Lorazepam", Category.PSYCHOPHARMA, "🧠"),
+        Substance("alprazolam", "Alprazolam", "Alprazolam", Category.PSYCHOPHARMA, "🧠"),
+        Substance("zolpidem", "Zolpidem", "Zolpidem", Category.PSYCHOPHARMA, "🧠"),
+        Substance("bupropion", "Bupropion", "Bupropion", Category.PSYCHOPHARMA, "🧠"),
+        // Andere Medikamente
+        Substance("warfarin", "Warfarin", "Warfarin", Category.MEDICINE, "💊"),
+        Substance("rivaroxaban", "Rivaroxaban", "Rivaroxaban", Category.MEDICINE, "💊"),
+        Substance("ibuprofen", "Ibuprofen", "Ibuprofen", Category.MEDICINE, "💊"),
+        Substance("aspirin", "ASS / Aspirin", "Aspirin", Category.MEDICINE, "💊"),
+        Substance("paracetamol", "Paracetamol", "Paracetamol", Category.MEDICINE, "💊"),
+        Substance("diclofenac", "Diclofenac", "Diclofenac", Category.MEDICINE, "💊"),
+        Substance("atorvastatin", "Atorvastatin", "Atorvastatin", Category.MEDICINE, "💊"),
+        Substance("simvastatin", "Simvastatin", "Simvastatin", Category.MEDICINE, "💊"),
+        Substance("omeprazol", "Omeprazol", "Omeprazole", Category.MEDICINE, "💊"),
+        Substance("lisinopril", "Lisinopril", "Lisinopril", Category.MEDICINE, "💊"),
+        Substance("losartan", "Losartan", "Losartan", Category.MEDICINE, "💊"),
+        Substance("furosemid", "Furosemid", "Furosemide", Category.MEDICINE, "💊"),
+        Substance("metformin", "Metformin", "Metformin", Category.MEDICINE, "💊"),
+        Substance("prednisolon", "Prednisolon", "Prednisolone", Category.MEDICINE, "💊"),
+        Substance("clopidogrel", "Clopidogrel", "Clopidogrel", Category.MEDICINE, "💊"),
+        Substance("levothyroxin", "L-Thyroxin", "Levothyroxine", Category.MEDICINE, "💊"),
+        Substance("tramadol", "Tramadol", "Tramadol", Category.MEDICINE, "💊"),
+        Substance("amoxicillin", "Amoxicillin", "Amoxicillin", Category.MEDICINE, "💊"),
+        Substance("dextromethorphan", "Dextromethorphan", "Dextromethorphan", Category.MEDICINE, "💊"),
+        Substance("triptan", "Triptan", "Triptan", Category.MEDICINE, "💊"),
+        // Legale & rekreative Drogen
+        Substance("alcohol", "Alkohol", "Alcohol", Category.DRUG, "🍺"),
+        Substance("caffeine", "Koffein", "Caffeine", Category.DRUG, "☕"),
+        Substance("nicotine", "Nikotin", "Nicotine", Category.DRUG, "🚬"),
+        Substance("cannabis", "Cannabis", "Cannabis", Category.DRUG, "🌿"),
+        Substance("mdma", "MDMA", "MDMA", Category.DRUG, "🪩"),
+        Substance("cocaine", "Kokain", "Cocaine", Category.DRUG, "❄️"),
+        Substance("amphetamine", "Amphetamin", "Amphetamine", Category.DRUG, "⚡"),
+        Substance("lsd", "LSD", "LSD", Category.DRUG, "🌈"),
+        Substance("psilocybin", "Psilocybin", "Psilocybin", Category.DRUG, "🍄"),
+        Substance("ketamine", "Ketamin", "Ketamine", Category.DRUG, "💫"),
+        Substance("heroin", "Heroin / Opioide", "Heroin / Opioids", Category.DRUG, "💉"),
+        Substance("dmt", "DMT", "DMT", Category.DRUG, "🌀"),
+        Substance("ghb", "GHB", "GHB", Category.DRUG, "🌊"),
+        // Kräuter & Pflanzen
+        Substance("johnswort", "Johanniskraut", "St. John's Wort", Category.HERB, "🌻"),
+        Substance("kava", "Kava", "Kava", Category.HERB, "🥥"),
+        Substance("valerian", "Baldrian", "Valerian", Category.HERB, "🌱"),
+        Substance("echinacea", "Echinacea", "Echinacea", Category.HERB, "🌸"),
+        Substance("ginkgo", "Ginkgo", "Ginkgo", Category.HERB, "🍃"),
+        Substance("ginseng", "Ginseng", "Ginseng", Category.HERB, "🫚"),
+        Substance("ashwagandha", "Ashwagandha", "Ashwagandha", Category.HERB, "🌾"),
+        Substance("sawpalmetto", "Säbelpalme", "Saw Palmetto", Category.HERB, "🌴"),
+        Substance("milcdistel", "Mariendistel", "Milk Thistle", Category.HERB, "🌼"),
+        Substance("bitterorange", "Bitterorange", "Bitter Orange", Category.HERB, "🍊"),
+    )
+
+    fun byId(id: String): Substance? = all.firstOrNull { it.id == id }
+}

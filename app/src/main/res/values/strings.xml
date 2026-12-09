@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SubCheck</string>
+
+    <!-- Disclaimer -->
+    <string name="disclaimer_title">Disclaimer</string>
+    <string name="disclaimer_text">SubCheck provides information about possible interactions between substances — medications, legal and recreational drugs, herbs and plants.\n\nThis is a knowledge base for harm reduction, not a substitute for medical advice. Always consult your doctor or pharmacist, especially when starting, stopping, or combining substances.\n\nNo liability for completeness or correctness. No liability for damages arising from use of this app.</string>
+    <string name="disclaimer_ok">Got it</string>
+    <string name="disclaimer_never_show">Don\'t show again</string>
+
+    <!-- Main UI -->
+    <string name="select_substances">Select substances</string>
+    <string name="search">Search…</string>
+    <string name="no_substances_selected">Select at least two substances to check interactions.</string>
+    <string name="results_title">Interactions</string>
+    <string name="result_dangerous">Caution: risky combination</string>
+    <string name="result_moderate">Caution: watch out</string>
+    <string name="result_ok">No known interactions</string>
+    <string name="pairs_checked">%1$d of %2$d pairs checked</string>
+    <string name="no_results_yet">Pick substances from the list — interactions appear here.</string>
+
+    <!-- Categories -->
+    <string name="cat_psychopharmaceuticals">Psychopharmaceuticals</string>
+    <string name="cat_other_medicines">Other medicines</string>
+    <string name="cat_illegal_drugs">Drugs</string>
+    <string name="cat_herbs_plants">Herbs &amp; plants</string>
+
+    <!-- Settings -->
+    <string name="language_german">Deutsch</string>
+    <string name="language_english">English</string>
+    <string name="settings">Language</string>
+    <string name="show_disclaimer">Show disclaimer</string>
+
+    <!-- Severity -->
+    <string name="severity_dangerous">Risky</string>
+    <string name="severity_moderate">Caution</string>
+    <string name="severity_minor">Minor</string>
+</resources>
