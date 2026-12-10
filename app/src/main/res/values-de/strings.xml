@@ -7,20 +7,18 @@
     <string name="disclaimer_ok">Verstanden</string>
     <string name="disclaimer_never_show">Nicht mehr anzeigen</string>
 
-    <string name="select_substances">Substanzen auswählen</string>
     <string name="search">Suchen…</string>
+    <string name="add_substance">Substanz hinzufügen…</string>
+    <string name="remove">Entfernen</string>
+    <string name="clear">Leeren</string>
     <string name="no_substances_selected">Wähle mindestens zwei Substanzen, um Wechselwirkungen zu prüfen.</string>
+    <string name="compare_button">%1$d Substanzen vergleichen</string>
+    <string name="compare_hint">Substanzen auswählen und auf „Vergleichen" tippen.</string>
     <string name="results_title">Wechselwirkungen</string>
     <string name="result_dangerous">Achtung: riskante Kombination</string>
     <string name="result_moderate">Achtung: Beobachten</string>
     <string name="result_ok">Keine bekannten Wechselwirkungen</string>
     <string name="pairs_checked">%1$d von %2$d Paaren geprüft</string>
-    <string name="no_results_yet">Substanzen aus der Liste wählen — Ergebnisse erscheinen hier.</string>
-
-    <string name="cat_psychopharmaceuticals">Psychopharmaka</string>
-    <string name="cat_other_medicines">Andere Medikamente</string>
-    <string name="cat_illegal_drugs">Drogen</string>
-    <string name="cat_herbs_plants">Kräuter &amp; Pflanzen</string>
 
     <string name="language_german">Deutsch</string>
     <string name="language_english">English</string>
