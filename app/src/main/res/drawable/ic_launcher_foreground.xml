@@ -4,15 +4,23 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- checkmark -->
+    <!-- left circle: first substance -->
     <path
-        android:strokeColor="#E8F5E9"
-        android:strokeWidth="8"
-        android:strokeLineCap="round"
-        android:pathData="M36,56 L48,68 L72,42" />
-    <!-- ring -->
-    <path
+        android:pathData="M43,42 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0"
+        android:fillColor="#33A5D6A7"
         android:strokeColor="#A5D6A7"
-        android:strokeWidth="5"
-        android:pathData="M54,26 a28,28 0 1,0 0.01,0 z" />
+        android:strokeWidth="3.5" />
+    <!-- right circle: second substance, overlapping = interaction -->
+    <path
+        android:pathData="M65,42 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0"
+        android:fillColor="#33E8F5E9"
+        android:strokeColor="#E8F5E9"
+        android:strokeWidth="3.5" />
+    <!-- checkmark: everything checked -->
+    <path
+        android:pathData="M43,62 L52,71 L68,51"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

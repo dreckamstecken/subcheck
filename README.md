@@ -1,25 +1,28 @@
-# SubCheck – Wechselwirkungs-Checker
+<p align="center">
+  <img src="app/src/main/res/drawable/ic_launcher_foreground.xml" width="120" alt="SubCheck logo" />
+</p>
 
-**EN:** Select substances (medicines, legal & recreational drugs, herbs/plants) and instantly see how they interact with each other. Built for harm reduction, fully offline, open source.
+<h1 align="center">SubCheck</h1>
 
-**DE:** Substanzen auswählen (Medikamente, legale & legale Drogen, Kräuter/Pflanzen) und sofort sehen, wie sie miteinander interagieren. Gebaut für Harm Reduction, komplett offline, Open Source.
+<p align="center">
+  <em>Substance interaction checker for Android — select substances, see how they interact. Built for harm reduction, fully offline, open source.</em>
+</p>
 
 ## Features
 
-- 🔍 **Multi-Substanz-Vergleich** – werte mehrere Substanzen gleichzeitig aus, nicht nur Paare
-- 📚 **Umfassende Wissensdatenbank** – Psychopharmaka, andere Medikamente, legale & legale Drogen, Heilkräuter/Pflanzen
-- 🚦 **Drei Warnstufen** – gefährlich / Vorsicht / geringe Beachtung, farbcodiert
-- 🌗 **Dark & Light Mode** – folgt dem System, Material 3 mit Dynamic Color
-- 🌍 **Zweisprachig** – Deutsch & Englisch, umschaltbar in den Einstellungen
-- 📜 **Haftungsausschluss** – wird beim ersten Start angezeigt
+- 🔍 **Multi-substance comparison** – evaluate several substances at once, not just pairs
+- 📚 **Comprehensive knowledge base** – psychopharmaceuticals, other medicines, legal & recreational drugs, healing herbs/plants
+- 🚦 **Three warning levels** – dangerous / caution / minor, color-coded
+- 🌗 **Dark & Light mode** – follows the system, Material 3 with dynamic color
+- 🌍 **Bilingual** – German & English, switchable in settings
 
 ## Tech
 
 - Kotlin + Jetpack Compose (Material 3)
 - minSdk 26 (Android 8.0), targetSdk 35
-- Keine externen Dependencies – komplett offline
+- No external dependencies – fully offline
 
-## Bauen
+## Build
 
 ```bash
 JAVA_HOME=<jdk-21> ANDROID_HOME=<sdk> gradle :app:assembleDebug
@@ -27,6 +30,6 @@ JAVA_HOME=<jdk-21> ANDROID_HOME=<sdk> gradle :app:assembleDebug
 
 APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-## Lizenz
+## License
 
 MIT
