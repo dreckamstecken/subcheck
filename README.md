@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/drawable/ic_launcher_foreground.xml" width="120" alt="SubCheck logo" />
+  <img src="docs/logo.png" width="120" alt="SubCheck logo" />
 </p>
 
 <h1 align="center">SubCheck</h1>

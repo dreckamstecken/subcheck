@@ -1,9 +1,9 @@
 package de.subcheck.data
 
-/** Wissensdatenbank: Substanzen. */
+/** Knowledge base: substances. */
 object Substances {
     val all: List<Substance> = listOf(
-        // Psychopharmaka
+        // Psychopharmaceuticals
         Substance("sertraline", "Sertralin", "Sertraline", Category.PSYCHOPHARMA, "🧠"),
         Substance("escitalopram", "Escitalopram", "Escitalopram", Category.PSYCHOPHARMA, "🧠"),
         Substance("fluoxetine", "Fluoxetin", "Fluoxetine", Category.PSYCHOPHARMA, "🧠"),
@@ -20,7 +20,7 @@ object Substances {
         Substance("alprazolam", "Alprazolam", "Alprazolam", Category.PSYCHOPHARMA, "🧠"),
         Substance("zolpidem", "Zolpidem", "Zolpidem", Category.PSYCHOPHARMA, "🧠"),
         Substance("bupropion", "Bupropion", "Bupropion", Category.PSYCHOPHARMA, "🧠"),
-        // Andere Medikamente
+        // Other medicines
         Substance("warfarin", "Warfarin", "Warfarin", Category.MEDICINE, "💊"),
         Substance("rivaroxaban", "Rivaroxaban", "Rivaroxaban", Category.MEDICINE, "💊"),
         Substance("ibuprofen", "Ibuprofen", "Ibuprofen", Category.MEDICINE, "💊"),
@@ -41,7 +41,7 @@ object Substances {
         Substance("amoxicillin", "Amoxicillin", "Amoxicillin", Category.MEDICINE, "💊"),
         Substance("dextromethorphan", "Dextromethorphan", "Dextromethorphan", Category.MEDICINE, "💊"),
         Substance("triptan", "Triptan", "Triptan", Category.MEDICINE, "💊"),
-        // Legale & rekreative Drogen
+        // Legal & recreational drugs
         Substance("alcohol", "Alkohol", "Alcohol", Category.DRUG, "🍺"),
         Substance("caffeine", "Koffein", "Caffeine", Category.DRUG, "☕"),
         Substance("nicotine", "Nikotin", "Nicotine", Category.DRUG, "🚬"),
@@ -55,7 +55,7 @@ object Substances {
         Substance("heroin", "Heroin / Opioide", "Heroin / Opioids", Category.DRUG, "💉"),
         Substance("dmt", "DMT", "DMT", Category.DRUG, "🌀"),
         Substance("ghb", "GHB", "GHB", Category.DRUG, "🌊"),
-        // Kräuter & Pflanzen
+        // Herbs & plants
         Substance("johnswort", "Johanniskraut", "St. John's Wort", Category.HERB, "🌻"),
         Substance("kava", "Kava", "Kava", Category.HERB, "🥥"),
         Substance("valerian", "Baldrian", "Valerian", Category.HERB, "🌱"),

@@ -1,13 +1,13 @@
 package de.subcheck.data
 
-/** Wechselwirkungsregeln (Paare). Key = sortierte IDs joined mit "+". */
+/** Interaction rules (pairs). Key = sorted IDs joined with "+". */
 object Interactions {
 
     private fun r(a: String, b: String, s: Severity, de: String, en: String) =
         InteractionRule(a, b, s, de, en)
 
     private val rules: List<InteractionRule> = listOf(
-        // === Serotonerg ===
+        // === Serotonergic ===
         r("sertraline", "moclobemide", Severity.DANGEROUS,
             "MAO-Hemmer + SSRI: Risiko eines Serotonin-Syndroms (Unruhe, Zittern, Fieber, Schwitzen).",
             "MAOI + SSRI: risk of serotonin syndrome (restlessness, tremor, fever, sweating)."),
@@ -47,7 +47,7 @@ object Interactions {
         r("sertraline", "lsd", Severity.MINOR,
             "SSRI kann LSD-Wirkung abschwächen — meist ohne Gefahr.",
             "SSRIs may weaken LSD's effect — usually without danger."),
-        // === Benzodiazepine / Sedierung ===
+        // === Benzodiazepines / Sedation ===
         r("diazepam", "alcohol", Severity.MODERATE,
             "Beide dämpfend — Verstärkung von Müdigkeit und Atemdepression möglich.",
             "Both sedating — amplified drowsiness and possible respiratory depression."),
@@ -87,7 +87,7 @@ object Interactions {
         r("cannabis", "mdma", Severity.MINOR,
             "Kann die MDMA-Experience verstärken oder überfordern — Mengenkontrolle.",
             "May enhance or overwhelm the MDMA experience — watch the dose."),
-        // === Blutgerinnung / Herz-Kreislauf ===
+        // === Blood clotting / Cardiovascular ===
         r("warfarin", "johnswort", Severity.DANGEROUS,
             "Johanniskraut beschleunigt Warfarin-Abbau — Wirkung lässt nach, INR fällt.",
             "St John's Wort speeds warfarin metabolism — effect fades, INR drops."),
@@ -155,7 +155,7 @@ object Interactions {
     private val byKey: Map<String, InteractionRule> =
         rules.associateBy { it.key }
 
-    /** Findet eine Regel für ein Substanz-Paar. */
+    /** Finds a rule for a substance pair. */
     fun find(a: String, b: String): InteractionRule? = byKey[key(a, b)]
 
     val all: List<InteractionRule> get() = rules
