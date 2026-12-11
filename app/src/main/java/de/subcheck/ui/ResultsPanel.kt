@@ -37,7 +37,7 @@ fun ResultsPanel(pairs: List<PairResult>, german: Boolean, modifier: Modifier = 
             modifier = Modifier.padding(bottom = 4.dp),
         )
         Text(
-            stringResource(R.string.pairs_checked, checked, pairs.size),
+            stringResource(R.string.pairs_checked, pairs.size, pairs.size),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
