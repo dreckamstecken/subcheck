@@ -41,6 +41,14 @@ fun ResultsPanel(pairs: List<PairResult>, german: Boolean, modifier: Modifier = 
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (checked == 0) {
+            Text(
+                stringResource(R.string.no_interactions_found),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
         Spacer(Modifier.height(8.dp))
         // Plain Column: a nested LazyColumn inside the parent verticalScroll can
         // collapse to zero height, hiding the results after pressing Compare.

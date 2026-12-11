@@ -56,11 +56,19 @@ fun MainScreen() {
         // English is the default; the German choice is persisted.
         mutableStateOf(prefs.getBoolean("german", false))
     }
-    var showDisclaimer by remember { mutableStateOf(!prefs.getBoolean("disclaimer_done", false)) }
-    // Force the resource locale so every stringResource (incl. dialogs) follows the toggle.
+    // Force the resource locale so every stringResource (incl. dialogs and
+    // chips) follows the toggle. stringResource resolves via LocalContext and
+    // LocalConfiguration, so override both with a configuration-context that
+    // carries the selected locale.
     val locale = if (german) Locale.GERMAN else Locale.ENGLISH
+    val localized = remember(locale) {
+        ctx.createConfigurationContext(
+            Configuration(ctx.resources.configuration).apply { setLocale(locale) }
+        )
+    }
     CompositionLocalProvider(
-        LocalConfiguration provides Configuration(LocalConfiguration.current).apply { setLocale(locale) }
+        LocalContext provides localized,
+        LocalConfiguration provides localized.resources.configuration,
     ) {
         MainScreenContent(
             prefs,
