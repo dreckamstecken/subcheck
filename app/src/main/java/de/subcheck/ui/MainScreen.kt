@@ -218,10 +218,15 @@ private fun MainScreenContent(
     }
 
     if (showDisclaimer) {
-        DisclaimerDialog(onDismiss = ::dismissDisclaimer, onNeverShow = ::dismissDisclaimer)
+        DisclaimerDialog(
+            localized = LocalContext.current,
+            onDismiss = ::dismissDisclaimer,
+            onNeverShow = ::dismissDisclaimer,
+        )
     }
     if (showSettings) {
         SettingsDialog(
+            localized = LocalContext.current,
             german = german,
             onGerman = onGerman,
             onShowDisclaimer = { showSettings = false; showDisclaimer = true },
@@ -232,25 +237,27 @@ private fun MainScreenContent(
 
 @Composable
 fun SettingsDialog(
+    localized: Context,
     german: Boolean,
     onGerman: (Boolean) -> Unit,
     onShowDisclaimer: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val res = localized.resources
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.settings)) },
+        title = { Text(res.getString(R.string.settings)) },
         text = {
             androidx.compose.foundation.layout.Column {
                 androidx.compose.foundation.layout.Row(
                     horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
                 ) {
-                    FilterChip(selected = !german, onClick = { onGerman(false) }, label = { Text(stringResource(R.string.language_english)) })
-                    FilterChip(selected = german, onClick = { onGerman(true) }, label = { Text(stringResource(R.string.language_german)) })
+                    FilterChip(selected = !german, onClick = { onGerman(false) }, label = { Text(res.getString(R.string.language_english)) })
+                    FilterChip(selected = german, onClick = { onGerman(true) }, label = { Text(res.getString(R.string.language_german)) })
                 }
-                TextButton(onClick = onShowDisclaimer) { Text(stringResource(R.string.show_disclaimer)) }
+                TextButton(onClick = onShowDisclaimer) { Text(res.getString(R.string.show_disclaimer)) }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.disclaimer_ok)) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(res.getString(R.string.disclaimer_ok)) } },
     )
 }
