@@ -41,7 +41,6 @@ import de.subcheck.R
 import de.subcheck.data.Interactions
 import de.subcheck.data.Substances
 import de.subcheck.data.Substance
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -49,7 +48,8 @@ fun MainScreen() {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("subcheck", Context.MODE_PRIVATE) }
     var german by remember {
-        mutableStateOf(prefs.getBoolean("german", Locale.getDefault().language == "de"))
+        // English is the default; the German choice is persisted.
+        mutableStateOf(prefs.getBoolean("german", false))
     }
     var showDisclaimer by remember { mutableStateOf(!prefs.getBoolean("disclaimer_done", false)) }
     var showSettings by remember { mutableStateOf(false) }
@@ -100,20 +100,6 @@ fun MainScreen() {
                 .padding(16.dp),
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
         ) {
-            if (selected.value.size < 2) {
-                Text(
-                    stringResource(R.string.no_substances_selected),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else if (compared.size < 2) {
-                Text(
-                    stringResource(R.string.compare_hint),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                ResultsPanel(pairs, german)
-            }
-
             // Chips of the substances chosen so far; tap the cross to remove them.
             if (selected.value.isNotEmpty()) {
                 FlowRow(
@@ -173,6 +159,21 @@ fun MainScreen() {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.compare_button, selected.value.size))
+            }
+
+            // Results sit below the button so they are in view right after pressing it.
+            if (selected.value.size < 2) {
+                Text(
+                    stringResource(R.string.no_substances_selected),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else if (compared.size < 2) {
+                Text(
+                    stringResource(R.string.compare_hint),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                ResultsPanel(pairs, german)
             }
         }
     }
