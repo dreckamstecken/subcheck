@@ -5,7 +5,6 @@
     <string name="disclaimer_title">Haftungsausschluss</string>
     <string name="disclaimer_text">SubCheck liefert Informationen zu möglichen Wechselwirkungen zwischen Substanzen — Medikamenten, legalen und illegalen Drogen, Kräutern und Pflanzen.\n\nDas ist eine Wissensdatenbank für Harm Reduction, kein Ersatz ärztlicher Beratung. Sprich bei Beginn, Ende oder Kombination von Substanzen immer mit Ärzt:in oder Apotheker:in.\n\nKeine Haftung für Vollständigkeit oder Richtigkeit. Keine Haftung für Schäden durch Nutzung der App.</string>
     <string name="disclaimer_ok">Verstanden</string>
-    <string name="disclaimer_never_show">Nicht mehr anzeigen</string>
 
     <string name="search">Suchen…</string>
     <string name="add_substance">Substanz hinzufügen…</string>

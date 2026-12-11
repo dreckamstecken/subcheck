@@ -1,7 +1,6 @@
 package de.subcheck.ui
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -73,7 +72,6 @@ fun MainScreen() {
         LocalView provides LocalView.current,
     ) {
         MainScreenContent(
-            prefs,
             german,
             onGerman = {
                 german = it
@@ -86,11 +84,12 @@ fun MainScreen() {
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun MainScreenContent(
-    prefs: SharedPreferences,
     german: Boolean,
     onGerman: (Boolean) -> Unit,
 ) {
-    var showDisclaimer by remember { mutableStateOf(!prefs.getBoolean("disclaimer_done", false)) }
+    // Show the disclaimer on every launch, in the user's current language.
+    // On the very first launch the language is English (the default).
+    var showDisclaimer by remember { mutableStateOf(true) }
     var showSettings by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     val selected = remember { mutableStateOf(emptySet<String>()) }
@@ -113,11 +112,6 @@ private fun MainScreenContent(
             out += PairResult(a, b, Interactions.find(a.id, b.id))
         }
         out.sortedWith(compareBy({ it.rule?.severity?.ordinal ?: 3 }, { it.a.id }))
-    }
-
-    fun dismissDisclaimer() {
-        showDisclaimer = false
-        prefs.edit().putBoolean("disclaimer_done", true).apply()
     }
 
     Scaffold(
@@ -220,8 +214,7 @@ private fun MainScreenContent(
     if (showDisclaimer) {
         DisclaimerDialog(
             localized = LocalContext.current,
-            onDismiss = ::dismissDisclaimer,
-            onNeverShow = ::dismissDisclaimer,
+            onDismiss = { showDisclaimer = false },
         )
     }
     if (showSettings) {

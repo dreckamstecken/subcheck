@@ -6,7 +6,6 @@
     <string name="disclaimer_title">Disclaimer</string>
     <string name="disclaimer_text">SubCheck provides information about possible interactions between substances — medications, legal and recreational drugs, herbs and plants.\n\nThis is a knowledge base for harm reduction, not a substitute for medical advice. Always consult your doctor or pharmacist, especially when starting, stopping, or combining substances.\n\nNo liability for completeness or correctness. No liability for damages arising from use of this app.</string>
     <string name="disclaimer_ok">Got it</string>
-    <string name="disclaimer_never_show">Don\'t show again</string>
 
     <!-- Main UI -->
     <string name="search">Search…</string>
