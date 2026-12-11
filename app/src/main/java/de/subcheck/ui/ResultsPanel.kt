@@ -6,12 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -45,11 +42,13 @@ fun ResultsPanel(pairs: List<PairResult>, german: Boolean, modifier: Modifier = 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(8.dp))
-        LazyColumn(
-            modifier = modifier.heightIn(max = 320.dp),
+        // Plain Column: a nested LazyColumn inside the parent verticalScroll can
+        // collapse to zero height, hiding the results after pressing Compare.
+        Column(
+            modifier = modifier,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            items(pairs) { pair -> PairRow(pair, german) }
+            pairs.forEach { pair -> PairRow(pair, german) }
         }
     }
 }

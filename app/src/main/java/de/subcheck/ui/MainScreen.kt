@@ -1,6 +1,8 @@
 package de.subcheck.ui
 
 import android.content.Context
+import android.content.SharedPreferences
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.rememberScrollState
@@ -29,11 +31,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,6 +45,7 @@ import de.subcheck.R
 import de.subcheck.data.Interactions
 import de.subcheck.data.Substances
 import de.subcheck.data.Substance
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -51,6 +56,30 @@ fun MainScreen() {
         // English is the default; the German choice is persisted.
         mutableStateOf(prefs.getBoolean("german", false))
     }
+    var showDisclaimer by remember { mutableStateOf(!prefs.getBoolean("disclaimer_done", false)) }
+    // Force the resource locale so every stringResource (incl. dialogs) follows the toggle.
+    val locale = if (german) Locale.GERMAN else Locale.ENGLISH
+    CompositionLocalProvider(
+        LocalConfiguration provides Configuration(LocalConfiguration.current).apply { setLocale(locale) }
+    ) {
+        MainScreenContent(
+            prefs,
+            german,
+            onGerman = {
+                german = it
+                prefs.edit().putBoolean("german", it).apply()
+            },
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun MainScreenContent(
+    prefs: SharedPreferences,
+    german: Boolean,
+    onGerman: (Boolean) -> Unit,
+) {
     var showDisclaimer by remember { mutableStateOf(!prefs.getBoolean("disclaimer_done", false)) }
     var showSettings by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
@@ -184,7 +213,7 @@ fun MainScreen() {
     if (showSettings) {
         SettingsDialog(
             german = german,
-            onGerman = { german = it; prefs.edit().putBoolean("german", it).apply() },
+            onGerman = onGerman,
             onShowDisclaimer = { showSettings = false; showDisclaimer = true },
             onDismiss = { showSettings = false },
         )
