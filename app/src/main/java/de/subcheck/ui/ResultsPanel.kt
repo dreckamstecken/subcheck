@@ -21,6 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.subcheck.R
+import de.subcheck.data.Amplifier
+import de.subcheck.data.CombinationHint
 import de.subcheck.data.InteractionRule
 import de.subcheck.data.Severity
 import de.subcheck.data.Substance
@@ -28,7 +30,13 @@ import de.subcheck.data.Substance
 data class PairResult(val a: Substance, val b: Substance, val rule: InteractionRule?)
 
 @Composable
-fun ResultsPanel(pairs: List<PairResult>, german: Boolean, modifier: Modifier = Modifier) {
+fun ResultsPanel(
+    pairs: List<PairResult>,
+    hints: List<CombinationHint> = emptyList(),
+    amplifiers: List<Amplifier> = emptyList(),
+    german: Boolean,
+    modifier: Modifier = Modifier,
+) {
     val checked = pairs.count { it.rule != null }
     Column(modifier.fillMaxWidth()) {
         Text(
@@ -41,7 +49,7 @@ fun ResultsPanel(pairs: List<PairResult>, german: Boolean, modifier: Modifier = 
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        if (checked == 0) {
+        if (checked == 0 && hints.isEmpty() && amplifiers.isEmpty()) {
             Text(
                 stringResource(R.string.no_interactions_found),
                 style = MaterialTheme.typography.bodyMedium,
@@ -57,8 +65,69 @@ fun ResultsPanel(pairs: List<PairResult>, german: Boolean, modifier: Modifier = 
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             pairs.forEach { pair -> PairRow(pair, german) }
+            if (hints.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.combination_effects_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                )
+                hints.forEach { hint -> HintCard(hint, german) }
+            }
+            if (amplifiers.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.amplifiers_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                )
+                amplifiers.forEach { amp -> AmplifierCard(amp, german) }
+            }
         }
     }
+}
+
+/** Shared card shell: severity-tinted card with badge and text. */
+@Composable
+private fun SeverityCard(severity: Severity, title: String?, text: String) {
+    val (container, content) = when (severity) {
+        Severity.DANGEROUS -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
+        Severity.MODERATE -> MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
+        Severity.MINOR -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    Card(
+        colors = CardDefaults.cardColors(containerColor = container),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    title ?: "",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = content,
+                    modifier = Modifier.weight(1f),
+                )
+                SeverityBadge(severity, content)
+            }
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = content)
+        }
+    }
+}
+
+@Composable
+private fun HintCard(hint: CombinationHint, german: Boolean) {
+    SeverityCard(
+        severity = hint.severity,
+        title = null,
+        text = if (german) hint.textDe else hint.textEn,
+    )
+}
+
+@Composable
+private fun AmplifierCard(amp: Amplifier, german: Boolean) {
+    SeverityCard(
+        severity = amp.severity,
+        title = null,
+        text = if (german) amp.textDe else amp.textEn,
+    )
 }
 
 @Composable

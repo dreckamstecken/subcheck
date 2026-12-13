@@ -656,6 +656,72 @@ object Interactions {
             "Ashwagandha may slightly amplify alcohol's effect."),
     )
 
+    /**
+     * Amplifiers: one substance amplifies the effect of many others.
+     * The source substance is selected in the checker; all matching
+     * selected targets get a hint.
+     */
+    val amplifiers: List<Amplifier> = listOf(
+        Amplifier(
+            sourceId = "cannabis",
+            targets = { it.tags.contains(Tag.PSYCHEDELIC) },
+            severity = Severity.MODERATE,
+            textDe = "Cannabis verstärkt visuelle und psychedelische Effekte — Bilder werden intensiver.",
+            textEn = "Cannabis amplifies visual and psychedelic effects — imagery gets stronger.",
+        ),
+        Amplifier(
+            sourceId = "cannabis",
+            targets = { it.tags.contains(Tag.OPIOID) },
+            severity = Severity.MODERATE,
+            textDe = "Cannabis verstärkt die euphorisierende Wirkung von Opioiden.",
+            textEn = "Cannabis amplifies the euphoric effect of opioids.",
+        ),
+        Amplifier(
+            sourceId = "cannabis",
+            targets = { it.tags.contains(Tag.EMPATHOGENIC) },
+            severity = Severity.MINOR,
+            textDe = "Cannabis macht empathogene Wirkungen emotional offener — Dosis im Blick behalten.",
+            textEn = "Cannabis makes empathogenic effects more emotionally open — keep an eye on the dose.",
+        ),
+        Amplifier(
+            sourceId = "cannabis",
+            targets = { it.tags.contains(Tag.STIMULANT) && it.id != "caffeine" },
+            severity = Severity.MINOR,
+            textDe = "Cannabis kann Stimulanz-Wirkung abmildern; Koffein verstärkt andererseits die Paranoia-Neigung von Cannabis.",
+            textEn = "Cannabis can mellow stimulant effects; conversely, caffeine can amplify cannabis' paranoid tendency.",
+        ),
+        Amplifier(
+            sourceId = "alcohol",
+            targets = { it.tags.contains(Tag.CANNABINOID) },
+            severity = Severity.MODERATE,
+            textDe = "Alkohol verstärkt Cannabis deutlich („Green Out“ möglich) — langsam genießen.",
+            textEn = "Alcohol noticeably amplifies cannabis (\"green out\" possible) — enjoy slowly.",
+        ),
+        Amplifier(
+            sourceId = "alcohol",
+            targets = { it.tags.contains(Tag.SEDATIVE) },
+            severity = Severity.MODERATE,
+            textDe = "Mehrere sedierende Substanzen plus Alkohol: additive Müdigkeit und Schwindel möglich.",
+            textEn = "Several sedating substances plus alcohol: additive drowsiness and dizziness possible.",
+        ),
+        Amplifier(
+            sourceId = "caffeine",
+            targets = { it.tags.contains(Tag.STIMULANT) && it.id != "caffeine" },
+            severity = Severity.MINOR,
+            textDe = "Koffein verstärkt andere Stimulanzien — Herzrasen und Unruhe möglich.",
+            textEn = "Caffeine amplifies other stimulants — heart racing and restlessness possible.",
+        ),
+    )
+
+    /** Returns amplifiers whose source and at least one target are selected. */
+    fun findAmplifiers(subs: List<Substance>): List<Amplifier> {
+        val ids = subs.map { it.id }.toSet()
+        return amplifiers.filter { amp ->
+            ids.contains(amp.sourceId) &&
+                subs.any { it.id != amp.sourceId && amp.targets(it) }
+        }
+    }
+
     private fun key(a: String, b: String) = listOf(a, b).sorted().joinToString("+")
 
     private val byKey: Map<String, InteractionRule> =

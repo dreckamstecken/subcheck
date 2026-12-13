@@ -42,6 +42,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.subcheck.R
+import de.subcheck.data.Combination
 import de.subcheck.data.Interactions
 import de.subcheck.data.Substances
 import de.subcheck.data.Substance
@@ -112,6 +113,12 @@ private fun MainScreenContent(
             out += PairResult(a, b, Interactions.find(a.id, b.id))
         }
         out.sortedWith(compareBy({ it.rule?.severity?.ordinal ?: 3 }, { it.a.id }))
+    }
+    val hints = remember(compared) {
+        Combination.hints(Substances.all.filter { it.id in compared })
+    }
+    val amplifiers = remember(compared) {
+        Interactions.findAmplifiers(Substances.all.filter { it.id in compared })
     }
 
     Scaffold(
@@ -206,7 +213,7 @@ private fun MainScreenContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                ResultsPanel(pairs, german)
+                ResultsPanel(pairs, hints, amplifiers, german)
             }
         }
     }

@@ -16,6 +16,8 @@
     <string name="results_title">Wechselwirkungen</string>
     <string name="no_interactions_found">Keine Wechselwirkungen gefunden.</string>
     <string name="pairs_checked">%1$d von %2$d Paaren geprüft</string>
+    <string name="combination_effects_title">Kombinationswirkungen</string>
+    <string name="amplifiers_title">Verstärkende Effekte</string>
 
     <string name="language_german">Deutsch</string>
     <string name="language_english">English</string>
