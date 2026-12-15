@@ -98,6 +98,13 @@ object Combination {
                 textEn = "Multiple substances compete for liver metabolism: effects may intensify or last longer.",
             )
         }
+        if (subs.size >= 5) {
+            hints += CombinationHint(
+                id = "toomany", severity = Severity.MODERATE,
+                textDe = "Viele Substanzen gleichzeitig: Auch ohne direkte Paar-Interaktion können sich Effekte überschlagen. Reihenfolge und Dosierungen im Blick behalten.",
+                textEn = "Many substances at once: effects can pile up even without direct pair interactions. Keep track of order and dosages.",
+            )
+        }
         return hints
     }
 }
