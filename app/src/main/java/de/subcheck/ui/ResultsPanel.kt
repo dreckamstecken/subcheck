@@ -27,7 +27,7 @@ import de.subcheck.data.InteractionRule
 import de.subcheck.data.Severity
 import de.subcheck.data.Substance
 
-data class PairResult(val a: Substance, val b: Substance, val rule: InteractionRule?)
+data class PairResult(val a: Substance, val b: Substance, val rule: InteractionRule)
 
 @Composable
 fun ResultsPanel(
@@ -142,11 +142,10 @@ private fun AmplifierCard(amp: Amplifier, german: Boolean) {
 
 @Composable
 private fun PairRow(pair: PairResult, german: Boolean) {
-    val (container, content) = when (pair.rule?.severity) {
+    val (container, content) = when (pair.rule.severity) {
         Severity.DANGEROUS -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
         Severity.MODERATE -> MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
         Severity.MINOR -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
-        null -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f) to MaterialTheme.colorScheme.onSurfaceVariant
     }
     Card(
         colors = CardDefaults.cardColors(containerColor = container),
@@ -160,21 +159,13 @@ private fun PairRow(pair: PairResult, german: Boolean) {
                     color = content,
                     modifier = Modifier.weight(1f),
                 )
-                pair.rule?.severity?.let { SeverityBadge(it, content) }
+                SeverityBadge(pair.rule.severity, content)
             }
-            if (pair.rule != null) {
-                Text(
-                    pair.rule.text(german),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = content,
-                )
-            } else {
-                Text(
-                    stringResource(R.string.no_interaction_pair),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = content.copy(alpha = 0.7f),
-                )
-            }
+            Text(
+                pair.rule.text(german),
+                style = MaterialTheme.typography.bodyMedium,
+                color = content,
+            )
         }
     }
 }

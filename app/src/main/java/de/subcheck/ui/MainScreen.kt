@@ -110,9 +110,9 @@ private fun MainScreenContent(
         val out = mutableListOf<PairResult>()
         for (i in subs.indices) for (j in i + 1 until subs.size) {
             val a = subs[i]; val b = subs[j]
-            out += PairResult(a, b, Interactions.find(a.id, b.id))
+            out += PairResult(a, b, Interactions.find(a, b))
         }
-        out.sortedWith(compareBy({ it.rule?.severity?.ordinal ?: 3 }, { it.a.id }))
+        out.sortedWith(compareBy({ it.rule.severity.ordinal }, { it.a.id }))
     }
     val hints = remember(compared) {
         Combination.hints(Substances.all.filter { it.id in compared })

@@ -750,6 +750,150 @@ object Interactions {
         r("alcohol", "ashwagandha", Severity.MODERATE,
             "Ashwagandha kann Alkoholwirkung leicht verstärken.",
             "Ashwagandha may slightly amplify alcohol's effect."),
+
+        // --- Batch 3: Drogen ---
+        r("5meodmt", "moclobemide", Severity.MODERATE,
+            "5-MeO-DMT + MAO-Hemmer: Wirkung verstärkt und verlängert möglich — wenig Erfahrung dosieren.",
+            "5-MeO-DMT + MAOI: amplified and prolonged effect possible — dose low if inexperienced."),
+        r("5meodmt", "sertraline", Severity.MODERATE,
+            "Serotonin-Last durch Kombination — nicht direkt hintereinander nehmen.",
+            "Serotonin load from combination — don't take back-to-back."),
+        r("5meodmt", "mda", Severity.MODERATE,
+            "Beide stark serotonerg — eng beieinander riskant.",
+            "Both strongly serotonergic — risky close together."),
+        r("mda", "moclobemide", Severity.MODERATE,
+            "MDMA + RIMA: klassische Kombination, aber Dosis anpassen — Serotonin-Sicherheit.",
+            "MDMA + RIMA: classic pairing, but adjust dose — serotonin safety."),
+        r("mda", "sertraline", Severity.MINOR,
+            "MDMA wird von SSRIs verdrängt — Effekt schwächer, Spike flacher.",
+            "SSRIs blunt MDMA's effect — weaker, flatter peak."),
+        r("mda", "fluvoxamine", Severity.MODERATE,
+            "Fluvoxamin verstärkt MDMA deutlich — niedriger dosieren.",
+            "Fluvoxamine amplifies MDMA notably — dose lower."),
+        r("6apb", "moclobemide", Severity.MODERATE,
+            "6-APB + MAO-Hemmer: stärker und länger — vorsichtig dosieren.",
+            "6-APB + MAOI: stronger and longer — dose carefully."),
+        r("6apb", "sertraline", Severity.MINOR,
+            "SSRIs dämpfen den Empathie-Effekt von 6-APB.",
+            "SSRIs dampen 6-APB's empathic effect."),
+        r("moxi", "moclobemide", Severity.MODERATE,
+            "Moxi + RIMA: Psychedelic-Effort verlängert sich — Dosis senken.",
+            "Moxi + RIMA: psychedelic duration extends — lower the dose."),
+        r("moxi", "sertraline", Severity.MINOR,
+            "SSRI-Verdrängung möglich — Effekt schwächer.",
+            "SSRI displacement possible — weaker effect."),
+        r("dxm", "moclobemide", Severity.MODERATE,
+            "DXM + MAO-Hemmer: dissoziative Wirkung verstärkt — niedrig dosieren.",
+            "DXM + MAOI: dissociative effect amplified — dose low."),
+        r("dxm", "sertraline", Severity.MODERATE,
+            "Dextromethorphan + SSRI: Serotonin-Last, Dextrophan-Analogy — mischen mit Bedacht.",
+            "DXM + SSRI: serotonin load — mix with care."),
+        r("dxm", "fluvoxamine", Severity.MODERATE,
+            "Fluvoxamine blockiert DXM-Abbau — Wirkung stark verstärkt.",
+            "Fluvoxamine blocks DXM metabolism — effect strongly amplified."),
+        r("truffeln", "moclobemide", Severity.MINOR,
+            "MAO-Hemmer können Psilocybin-Wirkung leicht verstärken.",
+            "MAOIs may slightly amplify psilocybin's effect."),
+        r("truffeln", "sertraline", Severity.MINOR,
+            "SSRIs dämpfen Psilocybin-Effekt — bewusst entscheiden.",
+            "SSRIs dampen psilocybin's effect — decide deliberately."),
+        r("popper", "doxazosin", Severity.MODERATE,
+            "Poppers + Alpha-Blocker: additiver Blutdruckabfall — Schwindel möglich.",
+            "Poppers + alpha blocker: additive BP drop — dizziness possible."),
+        r("popper", "sildenafil", Severity.MODERATE,
+            "Poppers + PDE5-Hemmer: additiver Blutdruckabfall — Schwindel möglich.",
+            "Poppers + PDE5 inhibitor: additive BP drop — dizziness possible."),
+
+        // --- Batch 3: Medizin ---
+        r("dexamethason", "ibuprofen", Severity.MINOR,
+            "Beide entzündungshemmend — Magenschleimhaut leicht stärker belastet.",
+            "Both anti-inflammatory — stomach lining slightly more strained."),
+        r("dexamethason", "metformin", Severity.MINOR,
+            "Kortison erhöht Blutzucker — Metformin-Wirkung evtl. anpassen.",
+            "Corticosteroids raise blood sugar — metformin dosing may need adjustment."),
+        r("levodopa", "selegilin", Severity.MINOR,
+            "Levodopa + Selegilin (MAO-B): bewusst kombiniert für Parkinson — Standard.",
+            "Levodopa + selegiline (MAO-B): standard Parkinson pairing."),
+        r("levodopa", "caffeine", Severity.MINOR,
+            "Koffein kann Levodopa-Aufnahme leicht beeinflussen — Timing beobachten.",
+            "Caffeine may slightly affect levodopa uptake — watch timing."),
+
+        // --- Batch 3: Kräuter ---
+        r("groente", "caffeine", Severity.MODERATE,
+            "Beide anregend — additiver Koffein-/Stimulus-Overload möglich.",
+            "Both stimulating — additive caffeine/stimulus overload possible."),
+        r("groente", "amphetamine", Severity.MODERATE,
+            "Doppelte Anregung — Herzrasen und Unruhe möglich.",
+            "Double stimulation — heart racing and restlessness possible."),
+        r("groente", "methylphenidate", Severity.MODERATE,
+            "Stapelung mit Methylphenidat — Reizbarkeit möglich.",
+            "Stacking with methylphenidate — irritability possible."),
+        r("mate", "caffeine", Severity.MODERATE,
+            "Mate + Kaffee: doppeltes Koffein — Menge im Blick behalten.",
+            "Mate + coffee: double caffeine — watch total intake."),
+        r("mate", "nicotine", Severity.MINOR,
+            "Beide leicht anregend — Herzfrequenz evtl. erhöht.",
+            "Both mildly stimulating — heart rate may rise."),
+        r("rhodiola", "caffeine", Severity.MODERATE,
+            "Rhodiola + Koffein: stark anregend — bei Unruhe reduzieren.",
+            "Rhodiola + caffeine: strongly stimulating — reduce if restless."),
+        r("rhodiola", "sertraline", Severity.MINOR,
+            "Rhodiola kann Serotonergität leicht verstärken.",
+            "Rhodiola may slightly amplify serotonergic effect."),
+        r("rhodiola", "moclobemide", Severity.MINOR,
+            "MAO-Hemmer + Rhodiola: beide anregend — Überwachung empfohlen.",
+            "MAOI + rhodiola: both stimulating — monitoring advised."),
+        r("gotukola", "furosemid", Severity.MODERATE,
+            "Gotu Kola harntreibend/blutdrucksenkend — mit Furosemidadditiv.",
+            "Gotu kola diuretic/BP-lowering — additive with furosemide."),
+        r("rosmarin", "furosemid", Severity.MINOR,
+            "Rosmarin kann Diurese leicht unterstützen — Elektrolyte beachten.",
+            "Rosemary may mildly support diuresis — watch electrolytes."),
+        r("senna", "metformin", Severity.MINOR,
+            "Abführende Wirkung beschleunigt Passage — Evtl. Aufnahme ändern.",
+            "Laxative effect speeds transit — absorption may change."),
+        r("senna", "levothyroxin", Severity.MODERATE,
+            "Senna + Schilddrüsenmedikamente: Aufnahme kann sinken — Abstand 2 h.",
+            "Senna + thyroid meds: absorption may drop — 2 h gap."),
+        r("senna", "digoxin", Severity.MODERATE,
+            "Durchfall durch Senna kann Digoxin-Spiegel senken.",
+            "Senna-induced diarrhea may lower digoxin levels."),
+        r("flohsame", "levothyroxin", Severity.MODERATE,
+            "Ballaststoffe binden Schilddrüsenmedikamente — Abstand 2–4 h.",
+            "Fiber binds thyroid meds — 2–4 h gap."),
+        r("flohsame", "metformin", Severity.MINOR,
+            "Ballaststoffe können Metformin-Aufnahme leicht drosseln.",
+            "Fiber may slightly blunt metformin absorption."),
+        r("weissdorn", "lisinopril", Severity.MODERATE,
+            "Weißdorn blutdrucksenkend — additiv zu ACE-Hemmern.",
+            "Hawthorn lowers BP — additive with ACE inhibitors."),
+        r("weissdorn", "digoxin", Severity.MODERATE,
+            "Weißdorn + Digoxin: klassisch untersucht, kann Herzglykosid-Wirkung verstärken.",
+            "Hawthorn + digoxin: studied pairing, may amplify cardiac glycoside effect."),
+        r("weissdorn", "sildenafil", Severity.MINOR,
+            "Beite blutdrucksenkend — milde Additivität möglich.",
+            "Both BP-lowering — mild additive effect possible."),
+        r("hibiskus", "lisinopril", Severity.MODERATE,
+            "Hibiskus senkt Blutdruck — additiv zu ACE-Hemmern.",
+            "Hibiscus lowers BP — additive with ACE inhibitors."),
+        r("hibiskus", "eplerenon", Severity.MODERATE,
+            "Hibiskus blutdrucksenkend + Eplerenon (Kalium-sparend) — beide senken Druck, Elektrolyte beachten.",
+            "Hibiscus lowers BP + eplerenone (K-sparing) — both lower pressure, watch electrolytes."),
+        r("orthosiphon", "furosemid", Severity.MODERATE,
+            "Beine harntreibend (Orthosiphon + Furosemid) — Elektrolyte beachten.",
+            "Both diuretic — watch electrolytes."),
+        r("orthosiphon", "digoxin", Severity.MODERATE,
+            "Harntreibender Effekt kann Digoxin-Spiegel senken (Kalium!).",
+            "Diuretic effect may lower digoxin levels (potassium!)."),
+        r("adenauer", "paracetamol", Severity.MINOR,
+            "Adenauer (Coleus) + Paracetamol: keine bekannte Wechselwirkung.",
+            "Coleus + paracetamol: no known interaction."),
+        r("adenauer", "metformin", Severity.MINOR,
+            "Coleus kann Blutzucker leicht senken — Monitoring bei Metformin.",
+            "Coleus may slightly lower blood sugar — monitor with metformin."),
+        r("anis", "furosemid", Severity.MINOR,
+            "Anis milde harntreibend — bei Furosemid Elektrolyte beobachten.",
+            "Anise mildly diuretic — watch electrolytes with furosemide."),
     )
 
     /**
@@ -830,8 +974,79 @@ object Interactions {
     private val byKey: Map<String, InteractionRule> =
         rules.associateBy { it.key }
 
-    /** Finds a rule for a substance pair. */
-    fun find(a: String, b: String): InteractionRule? = byKey[key(a, b)]
+    /** Finds a rule for a substance pair: explicit rule first, otherwise a
+     *  generic tag-based fallback so every pair gets an assessment. */
+    fun find(a: Substance, b: Substance): InteractionRule {
+        byKey[key(a.id, b.id)]?.let { return it }
+        return tagFallback(a, b)
+    }
+
+    /** Generic pairwise assessment derived from effect tags. */
+    private fun tagFallback(a: Substance, b: Substance): InteractionRule {
+        val shared = a.tags.intersect(b.tags)
+        fun rule(sev: Severity, de: String, en: String) =
+            InteractionRule(a.id, b.id, sev, de, en)
+        val stimA = Tag.STIMULANT in a.tags && a.id != "caffeine"
+        val stimB = Tag.STIMULANT in b.tags && b.id != "caffeine"
+        return when {
+            Tag.STIMULANT in shared -> rule(Severity.MODERATE,
+                "Beides anregend — additive Wirkung auf Puls, Blutdruck und Nerven.",
+                "Both stimulating — additive effect on pulse, blood pressure and nerves.")
+            Tag.SEROTONERGIC in shared -> rule(Severity.MODERATE,
+                "Beide serotoninerg — additive Wirkung, Serotonin-Überladung möglich.",
+                "Both serotonergic — additive effect, serotonin overload possible.")
+            Tag.OPIOID in shared -> rule(Severity.MODERATE,
+                "Beide opioid wirksam — additive Dämpfung von Schmerz und Bewusstsein.",
+                "Both opioid-active — additive numbing of pain and consciousness.")
+            Tag.SEDATIVE in shared || Tag.GABA in shared -> rule(Severity.MODERATE,
+                "Beides beruhigend — additive Müdigkeit, Schwindel und Absenkung möglich.",
+                "Both calming — additive drowsiness, dizziness and down-regulation possible.")
+            Tag.CANNABINOID in shared -> rule(Severity.MODERATE,
+                "Beides cannabisähnlich — additive Wirkung auf Wahrnehmung und Zeitgefühl.",
+                "Both cannabis-like — additive effect on perception and time sense.")
+            Tag.PSYCHEDELIC in shared -> rule(Severity.MODERATE,
+                "Beides verändernd — visuelle und bewusstseinsverändernde Wirkung addiert sich.",
+                "Both perception-altering — visual and consciousness effects add up.")
+            Tag.DISSOCIATIVE in shared -> rule(Severity.MODERATE,
+                "Beides dissoziativ — Ablösung vom Körper kann sich verstärken.",
+                "Both dissociative — detachment from the body can intensify.")
+            Tag.VASODILATOR in shared -> rule(Severity.MINOR,
+                "Beide gefäßerweiternd — Flush und Kopfdruck möglich.",
+                "Both vasodilating — flushing and head pressure possible.")
+            Tag.VASOCONSTRICTOR in shared -> rule(Severity.MINOR,
+                "Beide gefäßverengend — additiver Anstieg von Puls und Blutdruck möglich.",
+                "Both vasoconstricting — additive rise in pulse and blood pressure possible.")
+            Tag.ANTIHISTAMINE in shared -> rule(Severity.MINOR,
+                "Beide sedierend über H1 — additive Müdigkeit möglich.",
+                "Both sedating via H1 — additive drowsiness possible.")
+            Tag.CHOLINERGIC in shared -> rule(Severity.MINOR,
+                "Beide cholinerg — additiver Effekt auf Acetylcholin möglich.",
+                "Both cholinergic — additive effect on acetylcholine possible.")
+            Tag.HANGOVER in shared -> rule(Severity.MINOR,
+                "Beide tragen zum Kater am nächsten Tag bei.",
+                "Both contribute to next-day grogginess.")
+            Tag.EUPHORIC in shared -> rule(Severity.MINOR,
+                "Beides stimmungsaufhellend — additive euphorische Wirkung möglich.",
+                "Both mood-lifting — additive euphoric effect possible.")
+            Tag.EMPATHOGENIC in shared -> rule(Severity.MINOR,
+                "Beides empathogen — Offenheit und Fühlempfinden addieren sich.",
+                "Both empathogenic — openness and feeling intensity add up.")
+            Tag.METABOLIC in shared -> rule(Severity.MINOR,
+                "Beide über die Leber verstoffwechselt — metabolische Konkurrenz möglich.",
+                "Both metabolized via the liver — metabolic competition possible.")
+            stimA && (Tag.SEDATIVE in b.tags || Tag.GABA in b.tags || Tag.DEPRESSANT in b.tags) ->
+                rule(Severity.MINOR,
+                    "Wind-Bremse: Die eine Wirkung dämpft die andere — beide bleiben sichtbar.",
+                    "Wind brake: one effect masks the other — both remain visible.")
+            stimB && (Tag.SEDATIVE in a.tags || Tag.GABA in a.tags || Tag.DEPRESSANT in a.tags) ->
+                rule(Severity.MINOR,
+                    "Wind-Bremse: Die eine Wirkung dämpft die andere — beide bleiben sichtbar.",
+                    "Wind brake: one effect masks the other — both remain visible.")
+            else -> rule(Severity.MINOR,
+                "Keine bekannte direkte Interaktion zwischen diesen beiden.",
+                "No known direct interaction between these two.")
+        }
+    }
 
     val all: List<InteractionRule> get() = rules
 }
