@@ -18,6 +18,8 @@
     <string name="results_title">Interactions</string>
     <string name="no_interactions_found">No interactions found for this combination.</string>
     <string name="pairs_checked">%1$d of %2$d pairs checked</string>
+    <string name="checked_pairs_title">Checked pairs</string>
+    <string name="no_interaction_pair">No interaction found</string>
     <string name="combination_effects_title">Combination effects</string>
     <string name="amplifiers_title">Amplifying effects</string>
 

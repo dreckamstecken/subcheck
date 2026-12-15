@@ -60,11 +60,12 @@ fun ResultsPanel(
         Spacer(Modifier.height(8.dp))
         // Plain Column: a nested LazyColumn inside the parent verticalScroll can
         // collapse to zero height, hiding the results after pressing Compare.
+        val noInteraction = pairs.filter { it.rule == null }
         Column(
             modifier = modifier,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            pairs.forEach { pair -> PairRow(pair, german) }
+            pairs.filter { it.rule != null }.forEach { pair -> PairRow(pair, german) }
             if (hints.isNotEmpty()) {
                 Text(
                     stringResource(R.string.combination_effects_title),
@@ -80,6 +81,15 @@ fun ResultsPanel(
                     modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
                 )
                 amplifiers.forEach { amp -> AmplifierCard(amp, german) }
+            }
+            // Checked pairs without a known interaction, listed last.
+            if (noInteraction.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.checked_pairs_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                )
+                noInteraction.forEach { pair -> PairRow(pair, german) }
             }
         }
     }
@@ -157,6 +167,12 @@ private fun PairRow(pair: PairResult, german: Boolean) {
                     pair.rule.text(german),
                     style = MaterialTheme.typography.bodyMedium,
                     color = content,
+                )
+            } else {
+                Text(
+                    stringResource(R.string.no_interaction_pair),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = content.copy(alpha = 0.7f),
                 )
             }
         }

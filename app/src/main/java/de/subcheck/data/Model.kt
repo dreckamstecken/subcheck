@@ -19,6 +19,7 @@ enum class Tag {
     HANGOVER,         // contributes to next-day grogginess
     ANTIHISTAMINE,    // H1 blockade (drowsiness)
     CHOLINERGIC,      // acetylcholine activity
+    GABA,             // GABA-A / GABA-B activity (benzos, GHB, phenibut, kava …)
     METABOLIC,        // competes for liver metabolism (CYP effects)
 }
 

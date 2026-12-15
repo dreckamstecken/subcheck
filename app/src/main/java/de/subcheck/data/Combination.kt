@@ -98,6 +98,13 @@ object Combination {
                 textEn = "Multiple substances compete for liver metabolism: effects may intensify or last longer.",
             )
         }
+        if (count(Tag.GABA) >= 2) {
+            hints += CombinationHint(
+                id = "gabastack", severity = Severity.MODERATE,
+                textDe = "Mehrere GABAerge Substanzen (Benzos, GHB/GBL, Phenibut, Kava …) gleichzeitig: additive Beruhigung, Sedierung und motorische Schwäche.",
+                textEn = "Multiple GABAergic substances (benzos, GHB/GBL, phenibut, kava …) at once: additive calming, sedation and reduced motor skills.",
+            )
+        }
         if (subs.size >= 5) {
             hints += CombinationHint(
                 id = "toomany", severity = Severity.MODERATE,
