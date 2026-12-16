@@ -112,6 +112,8 @@ object Substances {
         Substance("antihistaminika", "Antihistaminika", "Antihistamines", Category.MEDICINE, "💊", tags = setOf(Tag.ANTIHISTAMINE, Tag.SEDATIVE, Tag.GABA)),
         Substance("levetiracetam", "Levetiracetam", "Levetiracetam", Category.MEDICINE, "💊"),
         Substance("insulin", "Insulin", "Insulin", Category.MEDICINE, "💊"),
+        Substance("donepezil", "Donepezil", "Donepezil", Category.MEDICINE, "💊", tags = setOf(Tag.CHOLINERGIC)),
+        Substance("nikotin", "Nikotin", "Nicotine", Category.MEDICINE, "💊", tags = setOf(Tag.CHOLINERGIC, Tag.STIMULANT)),
         Substance("cimetidin", "Cimetidin", "Cimetidine", Category.MEDICINE, "💊"),
         Substance("montelukast", "Montelukast", "Montelukast", Category.MEDICINE, "💊"),
         Substance("metamizol", "Metamizol", "Metamizole", Category.MEDICINE, "💊"),
