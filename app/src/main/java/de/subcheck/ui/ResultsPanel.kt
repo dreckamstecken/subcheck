@@ -60,7 +60,6 @@ fun ResultsPanel(
         Spacer(Modifier.height(8.dp))
         // Plain Column: a nested LazyColumn inside the parent verticalScroll can
         // collapse to zero height, hiding the results after pressing Compare.
-        val noInteraction = pairs.filter { it.rule == null }
         Column(
             modifier = modifier,
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -81,15 +80,6 @@ fun ResultsPanel(
                     modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
                 )
                 amplifiers.forEach { amp -> AmplifierCard(amp, german) }
-            }
-            // Checked pairs without a known interaction, listed last.
-            if (noInteraction.isNotEmpty()) {
-                Text(
-                    stringResource(R.string.checked_pairs_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-                )
-                noInteraction.forEach { pair -> PairRow(pair, german) }
             }
         }
     }
@@ -142,12 +132,11 @@ private fun AmplifierCard(amp: Amplifier, german: Boolean) {
 
 @Composable
 private fun PairRow(pair: PairResult, german: Boolean) {
-    val rule = pair.rule
-    val (container, content) = when (rule?.severity) {
+    val rule = pair.rule ?: return
+    val (container, content) = when (rule.severity) {
         Severity.DANGEROUS -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
         Severity.MODERATE -> MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
         Severity.MINOR -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
-        null -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
     }
     Card(
         colors = CardDefaults.cardColors(containerColor = container),
@@ -161,10 +150,10 @@ private fun PairRow(pair: PairResult, german: Boolean) {
                     color = content,
                     modifier = Modifier.weight(1f),
                 )
-                if (rule != null) SeverityBadge(rule.severity, content)
+                SeverityBadge(rule.severity, content)
             }
             Text(
-                rule?.text(german) ?: stringResource(R.string.no_interaction_pair),
+                rule.text(german),
                 style = MaterialTheme.typography.bodyMedium,
                 color = content,
             )
