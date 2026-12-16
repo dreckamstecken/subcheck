@@ -69,9 +69,6 @@ object Interactions {
         r("diazepam", "oxycodon", Severity.DANGEROUS,
             "Doppelte Dämpfung von Atmung und Bewusstsein.",
             "Double depression of breathing and consciousness."),
-        r("diazepam", "codein", Severity.MODERATE,
-            "Verstärkte Beruhigung und Müdigkeit möglich.",
-            "Increased sedation and drowsiness possible."),
         r("diazepam", "methadon", Severity.DANGEROUS,
             "Doppelte Dämpfung von Atmung und Bewusstsein.",
             "Double depression of breathing and consciousness."),
@@ -286,60 +283,13 @@ object Interactions {
             "NSAIDs can raise lithium levels — monitor kidney function."),
 
         // === Benzos / Sedativa + Opiide & starke Sedativa (Atemdepression) ===
-        r("diazepam", "tramadol", Severity.MODERATE,
-            "Sedierung + Schläfrigkeit können verstärkt werden.",
-            "Sedation and drowsiness may be increased."),
-        r("lorazepam", "tramadol", Severity.MODERATE,
-            "Sedierung + Schläfrigkeit können verstärkt werden.",
-            "Sedation and drowsiness may be increased."),
-        r("alprazolam", "tramadol", Severity.MODERATE,
-            "Sedierung + Schläfrigkeit können verstärkt werden.",
-            "Sedation and drowsiness may be increased."),
-        r("diazepam", "morphin", Severity.MODERATE,
-            "Atemdepression und Sedierung möglich.",
-            "Respiratory depression and sedation possible."),
-        r("lorazepam", "morphin", Severity.MODERATE,
-            "Atemdepression und Sedierung möglich.",
-            "Respiratory depression and sedation possible."),
-        r("alprazolam", "heroin", Severity.MODERATE,
-            "Atemdepression und Sedierung möglich.",
-            "Respiratory depression and sedation possible."),
-        r("alprazolam", "fentanyl", Severity.MODERATE,
-            "Atemdepression und Sedierung möglich.",
-            "Respiratory depression and sedation possible."),
-        r("alprazolam", "oxycodon", Severity.MODERATE,
-            "Atemdepression und Sedierung möglich.",
-            "Respiratory depression and sedation possible."),
-        r("alprazolam", "codein", Severity.MODERATE,
-            "Sedierung und Atemdepression möglich.",
-            "Sedation and respiratory depression possible."),
-        r("alprazolam", "methadon", Severity.MODERATE,
-            "Atemdepression und Sedierung möglich.",
-            "Respiratory depression and sedation possible."),
-        r("alprazolam", "morphin", Severity.MODERATE,
-            "Atemdepression und Sedierung möglich.",
-            "Respiratory depression and sedation possible."),
+        // DANGEROUS per FDA black-box warning via tagFallback (sedative/GABA × opioid).
         r("alprazolam", "cannabis", Severity.MODERATE,
             "Verstärkte Sedierung und Benommenheit möglich.",
             "Increased sedation and grogginess possible."),
         r("alprazolam", "ghb", Severity.MODERATE,
             "Starke Sedierung — beide dämpfen das ZNS.",
             "Strong sedation — both depress the CNS."),
-        r("zolpidem", "tramadol", Severity.MODERATE,
-            "Beide sedierend — Schwindel und Verwirrtheit möglich.",
-            "Both sedating — dizziness and confusion possible."),
-        r("zolpidem", "heroin", Severity.MODERATE,
-            "Starke Sedierung + Atemdepression möglich.",
-            "Strong sedation + respiratory depression possible."),
-        r("zolpidem", "oxycodon", Severity.MODERATE,
-            "Starke Sedierung + Atemdepression möglich.",
-            "Strong sedation + respiratory depression possible."),
-        r("zopiclon", "tramadol", Severity.MODERATE,
-            "Sedierung + Schläfrigkeit können verstärkt werden.",
-            "Sedation and drowsiness may be increased."),
-        r("zopiclon", "heroin", Severity.MODERATE,
-            "Atemdepression und Sedierung möglich.",
-            "Respiratory depression and sedation possible."),
 
         // === Opiide + Wiederaufnahmehemmer (Serotoninsyndrom) ===
         r("morphin", "sertraline", Severity.MODERATE,
@@ -1002,14 +952,14 @@ object Interactions {
         rules.associateBy { it.key }
 
     /** Finds a rule for a substance pair: explicit rule first, otherwise a
-     *  generic tag-based fallback so every pair gets an assessment. */
-    fun find(a: Substance, b: Substance): InteractionRule {
+     *  generic tag-based fallback. Returns null when nothing is known. */
+    fun find(a: Substance, b: Substance): InteractionRule? {
         byKey[key(a.id, b.id)]?.let { return it }
         return tagFallback(a, b)
     }
 
     /** Generic pairwise assessment derived from effect tags. */
-    private fun tagFallback(a: Substance, b: Substance): InteractionRule {
+    private fun tagFallback(a: Substance, b: Substance): InteractionRule? {
         val shared = a.tags.intersect(b.tags)
         fun rule(sev: Severity, de: String, en: String) =
             InteractionRule(a.id, b.id, sev, de, en)
@@ -1025,6 +975,11 @@ object Interactions {
             Tag.OPIOID in shared -> rule(Severity.MODERATE,
                 "Beide opioid wirksam — additive Dämpfung von Schmerz und Bewusstsein.",
                 "Both opioid-active — additive numbing of pain and consciousness.")
+            Tag.OPIOID in b.tags && (Tag.SEDATIVE in a.tags || Tag.GABA in a.tags) ||
+            Tag.OPIOID in a.tags && (Tag.SEDATIVE in b.tags || Tag.GABA in b.tags) ->
+                rule(Severity.DANGEROUS,
+                    "Benzodiazepin/Andere + Opioid: black-box warning — additive Atemdepression und starke Sedierung.",
+                    "Benzodiazepine/other + opioid: black-box warning — additive respiratory depression and strong sedation.")
             Tag.SEDATIVE in shared || Tag.GABA in shared -> rule(Severity.MODERATE,
                 "Beides beruhigend — additive Müdigkeit, Schwindel und Absenkung möglich.",
                 "Both calming — additive drowsiness, dizziness and down-regulation possible.")
@@ -1069,9 +1024,7 @@ object Interactions {
                 rule(Severity.MINOR,
                     "Wind-Bremse: Die eine Wirkung dämpft die andere — beide bleiben sichtbar.",
                     "Wind brake: one effect masks the other — both remain visible.")
-            else -> rule(Severity.MINOR,
-                "Keine bekannte direkte Interaktion zwischen diesen beiden.",
-                "No known direct interaction between these two.")
+            else -> null
         }
     }
 

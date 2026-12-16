@@ -112,7 +112,7 @@ private fun MainScreenContent(
             val a = subs[i]; val b = subs[j]
             out += PairResult(a, b, Interactions.find(a, b))
         }
-        out.sortedWith(compareBy({ it.rule.severity.ordinal }, { it.a.id }))
+        out.sortedWith(compareBy({ it.rule?.severity?.ordinal ?: Int.MAX_VALUE }, { it.a.id }))
     }
     val hints = remember(compared) {
         Combination.hints(Substances.all.filter { it.id in compared })
