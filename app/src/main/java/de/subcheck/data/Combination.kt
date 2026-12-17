@@ -66,7 +66,7 @@ object Combination {
         if (count(Tag.SEROTONERGIC) >= 2) {
             hints += CombinationHint(
                 id = "serostack", severity = Severity.MODERATE,
-                textDe = "Mehrere serotone Substanzen: Serotonin-Last — auf Zeichen eines Serotonin-Syndroms achten.",
+                textDe = "Mehrere serotonerge Substanzen: Serotonin-Last — auf Zeichen eines Serotonin-Syndroms achten.",
                 textEn = "Multiple serotonergic substances: serotonin load — watch for signs of serotonin syndrome.",
             )
         }
@@ -80,7 +80,7 @@ object Combination {
         if (count(Tag.VASODILATOR) >= 2) {
             hints += CombinationHint(
                 id = "vasostack", severity = Severity.MINOR,
-                textDe = "Mehrere gefäuserweiternde Substanzen: Flushing und niedrigere Blutdruck-Neigung.",
+                textDe = "Mehrere gefäßerweiternde Substanzen: Flushing und Neigung zu niedrigerem Blutdruck.",
                 textEn = "Multiple vasodilating substances: flushing and tendency toward lower blood pressure.",
             )
         }

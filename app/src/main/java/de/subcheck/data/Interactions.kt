@@ -6,7 +6,7 @@ object Interactions {
     private fun r(a: String, b: String, s: Severity, de: String, en: String) =
         InteractionRule(a, b, s, de, en)
 
-    private val rules: List<InteractionRule> = listOf(
+    internal val rules: List<InteractionRule> = listOf(
         // === Serotonergic ===
         r("sertraline", "moclobemide", Severity.DANGEROUS,
             "MAO-Hemmer + SSRI: Risiko eines Serotonin-Syndroms (Unruhe, Zittern, Fieber, Schwitzen).",
@@ -176,7 +176,7 @@ object Interactions {
             "Beide Opiode — additive dämpfende Wirkung möglich.",
             "Both opioids — additive depressing effect possible."),
         r("fentanyl", "tramadol", Severity.MODERATE,
-            "Starke/opioide Überlappung — Wirkung und Nebenwirkungenaddition.",
+            "Starke/opioide Überlappung — Wirkungen und Nebenwirkungen addieren sich.",
             "Strong opioid overlap — effects and side effects add up."),
         r("kratom", "alcohol", Severity.MINOR,
             "Kann Müdigkeit verstärken.",
@@ -487,7 +487,7 @@ object Interactions {
             "Serotonerge Wirkung addiert sich — Psychedelik-Effekte intensiver.",
             "Serotonergic effects add up — psychedelic effects more intense."),
         r("2cb", "mdma", Severity.MODERATE,
-            "Beide serotonerg — Wirkung addiert sich, Experience intensiver.",
+            "Beide serotonerg — Wirkung addiert sich, das Erleben wird intensiver.",
             "Both serotonergic — effects add up, experience more intense."),
         r("lsd", "amphetamine", Severity.MINOR,
             "Doppel-Stimulation — Unruhe und Herzrasen möglich.",
@@ -566,7 +566,7 @@ object Interactions {
             "Beide dissoziativ/distinkte Bewusstseinsebene — Überlagerung intensiv.",
             "Both dissociative — the overlap is intense."),
         r("phenibut", "ghb", Severity.MODERATE,
-            "Beide GABAgonisten — additive Dämpfung.",
+            "Beide GABA-Agonisten — additive Dämpfung.",
             "Two GABAergics — additive sedation."),
         r("dph", "diazepam", Severity.MODERATE,
             "Beide sedierend — additive Müdigkeit und Benommenheit.",
@@ -679,9 +679,7 @@ object Interactions {
         r("alcohol", "melatonin", Severity.MODERATE,
             "Alkohol stört Melatonin-Rhythmus — Schlafqualität leidet.",
             "Alcohol disrupts melatonin rhythm — sleep quality suffers."),
-        r("alcohol", "sawpalmetto", Severity.MODERATE,
-            "Keine bekannte Interaktion — Standard-Hinweis.",
-            "No known interaction — standard caution."),
+
         r("alcohol", "milcdistel", Severity.MODERATE,
             "Leber belastet — beide organbelastend.",
             "Liver strain — both stress the liver."),
@@ -727,7 +725,7 @@ object Interactions {
             "SSRIs dämpfen den Empathie-Effekt von 6-APB.",
             "SSRIs dampen 6-APB's empathic effect."),
         r("moxi", "moclobemide", Severity.MODERATE,
-            "Moxi + RIMA: Psychedelic-Effort verlängert sich — Dosis senken.",
+            "Moxi + RIMA: Psychedelic-Effekt dauert länger — Dosis senken.",
             "Moxi + RIMA: psychedelic duration extends — lower the dose."),
         r("moxi", "sertraline", Severity.MINOR,
             "SSRI-Verdrängung möglich — Effekt schwächer.",
@@ -736,7 +734,7 @@ object Interactions {
             "DXM + MAO-Hemmer: dissoziative Wirkung verstärkt — niedrig dosieren.",
             "DXM + MAOI: dissociative effect amplified — dose low."),
         r("dxm", "sertraline", Severity.MODERATE,
-            "Dextromethorphan + SSRI: Serotonin-Last, Dextrophan-Analogy — mischen mit Bedacht.",
+            "Dextromethorphan + SSRI: Serotonin-Last — mit Bedacht mischen.",
             "DXM + SSRI: serotonin load — mix with care."),
         r("dxm", "fluvoxamine", Severity.MODERATE,
             "Fluvoxamine blockiert DXM-Abbau — Wirkung stark verstärkt.",
@@ -794,7 +792,7 @@ object Interactions {
             "MAO-Hemmer + Rhodiola: beide anregend — Überwachung empfohlen.",
             "MAOI + rhodiola: both stimulating — monitoring advised."),
         r("gotukola", "furosemid", Severity.MODERATE,
-            "Gotu Kola harntreibend/blutdrucksenkend — mit Furosemidadditiv.",
+            "Gotu Kola harntreibend/blutdrucksenkend — wirkt additiv zu Furosemid.",
             "Gotu kola diuretic/BP-lowering — additive with furosemide."),
         r("rosmarin", "furosemid", Severity.MINOR,
             "Rosmarin kann Diurese leicht unterstützen — Elektrolyte beachten.",
@@ -830,7 +828,7 @@ object Interactions {
             "Hibiskus blutdrucksenkend + Eplerenon (Kalium-sparend) — beide senken Druck, Elektrolyte beachten.",
             "Hibiscus lowers BP + eplerenone (K-sparing) — both lower pressure, watch electrolytes."),
         r("orthosiphon", "furosemid", Severity.MODERATE,
-            "Beine harntreibend (Orthosiphon + Furosemid) — Elektrolyte beachten.",
+            "Beide harntreibend (Orthosiphon + Furosemid) — Elektrolyte beachten.",
             "Both diuretic — watch electrolytes."),
         r("orthosiphon", "digoxin", Severity.MODERATE,
             "Harntreibender Effekt kann Digoxin-Spiegel senken (Kalium!).",
